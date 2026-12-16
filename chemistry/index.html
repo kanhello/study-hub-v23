@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สรุปเคมี ม.ปลาย — แพลตฟอร์มการเรียนรู้เชิงโต้ตอบ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Mobile Topbar -->
+  <header class="mobile-header">
+    <div class="mobile-header-left">
+      <button class="menu-toggle" type="button" onclick="toggleSidebar()" aria-label="เปิดเมนูบทเรียน">☰ เมนู</button>
+      <strong>สรุปเคมี ม.ปลาย</strong>
+    </div>
+    <a class="mobile-hub-link" href="../index.html">← รวมวิชา</a>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebarMobile()"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <a class="back-hub-link" href="../index.html">← กลับหน้าเลือกวิชาทั้งหมด</a>
+
+    <div class="brand">
+      <div class="brand-icon">⚗️</div>
+      <div>
+        <h1>เคมี ม.ปลาย</h1>
+        <span>สรุปเนื้อหา + เครื่องมือจำลอง</span>
+      </div>
+    </div>
+
+    <div class="sidebar-content">
+      <div class="nav-label">เคมี ม.4 เล่ม 1</div>
+      <button class="chapter-btn locked" id="btn-ch1" type="button" disabled>
+        <span>บทที่ 1: ความปลอดภัยและทักษะฯ</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+      <button class="chapter-btn locked" id="btn-ch2" type="button" disabled>
+        <span>บทที่ 2: อะตอมและสมบัติของธาตุ</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+      <button class="chapter-btn locked" id="btn-ch3" type="button" disabled>
+        <span>บทที่ 3: พันธะเคมี</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+
+      <div class="nav-label">เคมี ม.4 เล่ม 2</div>
+      <button class="chapter-btn locked" id="btn-ch4" type="button" disabled>
+        <span>บทที่ 4: โมลและสูตรเคมี</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+      <button class="chapter-btn locked" id="btn-ch5" type="button" disabled>
+        <span>บทที่ 5: สารละลาย</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+      <button class="chapter-btn locked" id="btn-ch6" type="button" disabled>
+        <span>บทที่ 6: ปริมาณสัมพันธ์</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+
+      <div class="nav-label">เคมี ม.5 เล่ม 3–4</div>
+      <button class="chapter-btn locked" id="btn-ch7" type="button" disabled>
+        <span>บทที่ 7: แก๊สและสมบัติของแก๊ส</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+      <button class="chapter-btn locked" id="btn-ch8" type="button" disabled>
+        <span>บทที่ 8: อัตราการเกิดปฏิกิริยาเคมี</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+      <button class="chapter-btn locked" id="btn-ch9" type="button" disabled>
+        <span>บทที่ 9: สมดุลเคมี</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+      <button class="chapter-btn locked" id="btn-ch10" type="button" disabled>
+        <span>บทที่ 10: กรด–เบส</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+      <button class="chapter-btn locked" id="btn-ch11" type="button" disabled>
+        <span>บทที่ 11: เคมีไฟฟ้า</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+
+      <div class="nav-label">เคมี ม.6 เล่ม 5</div>
+      <button class="chapter-btn locked" id="btn-ch12" type="button" disabled>
+        <span>บทที่ 12: เคมีอินทรีย์</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+      <button class="chapter-btn locked" id="btn-ch13" type="button" disabled>
+        <span>บทที่ 13: พอลิเมอร์</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="mainContent"></main>
+
+  <!-- Core App Engine -->
+  <script src="app.js"></script>
+
+  <!-- Plug-and-Play Chapters (วางไฟล์ ch-1.js ถึง ch-13.js ในโฟลเดอร์นี้ได้เลย) -->
+  <script src="ch-1.js"></script>
+  <script src="ch-2.js"></script>
+  <script src="ch-3.js"></script>
+  <script src="ch-4.js"></script>
+  <script src="ch-5.js"></script>
+  <script src="ch-6.js"></script>
+  <script src="ch-7.js"></script>
+  <script src="ch-8.js"></script>
+  <script src="ch-9.js"></script>
+  <script src="ch-10.js"></script>
+  <script src="ch-11.js"></script>
+  <script src="ch-12.js"></script>
+  <script src="ch-13.js"></script>
+</body>
+</html>
