@@ -3,52 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>สังคมศึกษา ม.ปลาย | ศูนย์รวมเนื้อหา</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../hub.css" />
+  <title>สรุปสังคมศึกษา ม.ปลาย (A-Level) — แพลตฟอร์มการเรียนรู้เชิงโต้ตอบ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="hub-brand" href="../index.html">
-        <span class="hub-logo theme-social" aria-hidden="true">🌏</span>
-        <div>
-          <h1>สังคมศึกษา ม.ปลาย</h1>
-          <span>กลับหน้ารวมรายวิชาทั้งหมด</span>
-        </div>
-      </a>
-      <nav class="quick-nav" aria-label="สลับรายวิชา">
-        <a href="../index.html">หน้าหลัก</a>
-        <a href="../physics/index.html">ฟิสิกส์</a>
-        <a href="../math/index.html">คณิตศาสตร์</a>
-        <a href="../chemistry/index.html">เคมี</a>
-        <a href="../biology/index.html">ชีววิทยา</a>
-        <a href="index.html" class="active">สังคมศึกษา</a>
-      </nav>
+  <!-- Mobile Topbar -->
+  <header class="mobile-header">
+    <div class="mobile-header-left">
+      <button class="menu-toggle" type="button" onclick="toggleSidebar()" aria-label="เปิดเมนูบทเรียน">☰ เมนู</button>
+      <strong>สรุปสังคม ม.ปลาย</strong>
     </div>
+    <a class="mobile-hub-link" href="../index.html">← รวมวิชา</a>
   </header>
 
-  <main class="container">
-    <section class="subject-hero theme-social">
-      <h2>สังคมศึกษา ศาสนา และวัฒนธรรม</h2>
-      <p>สรุปเนื้อหาเข้มข้นครบ 5 สาระ สำหรับเตรียมสอบ A-Level: ศาสนา • หน้าที่พลเมือง • เศรษฐศาสตร์ • ประวัติศาสตร์ • ภูมิศาสตร์</p>
-    </section>
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebarMobile()"></div>
 
-    <section class="placeholder-card">
-      <div class="callout-info callout-social">
-        <strong>สถานะ:</strong> เตรียมพื้นที่สำหรับเพิ่มบทเรียนรายสาระแบบ Plug-and-Play (กำลังทยอยอัปเดตเนื้อหาและแผนภาพสรุป)
+  <!-- Sidebar Navigation (1 สาระ = 1 บทหลัก) -->
+  <aside class="sidebar" id="sidebar">
+    <a class="back-hub-link" href="../index.html">← กลับหน้าเลือกวิชาทั้งหมด</a>
+
+    <div class="brand">
+      <div class="brand-icon">🌏</div>
+      <div>
+        <h1>สังคมศึกษา ม.ปลาย</h1>
+        <span>สรุปเนื้อหา A-Level + แผนภาพ</span>
       </div>
+    </div>
 
-      <div class="btn-row">
-        <a class="btn-link btn-social" href="../index.html">← กลับหน้าเลือกวิชา</a>
-        <a class="btn-link btn-outline" href="../chemistry/index.html">ไปวิชาเคมี</a>
-        <a class="btn-link btn-outline" href="../biology/index.html">ไปวิชาชีววิทยา</a>
-      </div>
-    </section>
+    <div class="sidebar-content">
+      <div class="nav-label">สาระการเรียนรู้ (A-Level)</div>
 
-    <p class="footer-note">คลังสรุปเนื้อหา ม.ปลาย • สังคมศึกษา</p>
-  </main>
+      <button class="chapter-btn locked" id="btn-ch1" type="button" disabled>
+        <span>1. ศาสนา ศีลธรรม จริยธรรม</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+
+      <button class="chapter-btn locked" id="btn-ch2" type="button" disabled>
+        <span>2. หน้าที่พลเมือง</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+
+      <button class="chapter-btn locked" id="btn-ch3" type="button" disabled>
+        <span>3. เศรษฐศาสตร์</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+
+      <button class="chapter-btn locked" id="btn-ch4" type="button" disabled>
+        <span>4. ประวัติศาสตร์</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+
+      <button class="chapter-btn locked" id="btn-ch5" type="button" disabled>
+        <span>5. ภูมิศาสตร์</span>
+        <span class="badge-soon">เร็วๆ นี้</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="mainContent"></main>
+
+  <!-- Core App Engine -->
+  <script src="app.js"></script>
+
+  <!-- Plug-and-Play Chapters (ch-1.js ถึง ch-5.js แยกตาม 5 สาระ) -->
+  <script src="ch-1.js"></script>
+  <script src="ch-2.js"></script>
+  <script src="ch-3.js"></script>
+  <script src="ch-4.js"></script>
+  <script src="ch-5.js"></script>
 </body>
 </html>
