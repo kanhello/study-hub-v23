@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สรุปชีววิทยา ม.ปลาย (สสวท. • A-Level) — แพลตฟอร์มการเรียนรู้เชิงโต้ตอบ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Mobile Topbar -->
+  <header class="mobile-header">
+    <div class="mobile-header-left">
+      <button class="menu-toggle" type="button" onclick="toggleSidebar()" aria-label="เปิดเมนูบทเรียน">☰ เมนู</button>
+      <strong>สรุปชีววิทยา ม.ปลาย</strong>
+    </div>
+    <a class="mobile-hub-link" href="../index.html">← รวมวิชา</a>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebarMobile()"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <a class="back-hub-link" href="../index.html">← กลับหน้าเลือกวิชาทั้งหมด</a>
+
+    <div class="brand">
+      <div class="brand-icon">🧬</div>
+      <div>
+        <h1>ชีววิทยา ม.ปลาย</h1>
+        <span>สสวท. เข้มข้น A-Level + แล็บจำลอง</span>
+      </div>
+    </div>
+
+    <!-- Search Chapters -->
+    <div class="sidebar-search-wrap">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="search"
+        id="chapterSearch"
+        class="sidebar-search"
+        placeholder="ค้นหาชื่อบท หรือเลขบท..."
+        autocomplete="off"
+        oninput="filterChapters(this.value)"
+        aria-label="ค้นหาบทเรียนชีววิทยา"
+      />
+      <button
+        type="button"
+        id="chapterSearchClear"
+        class="search-clear-btn"
+        onclick="clearChapterSearch()"
+        aria-label="ล้างคำค้นหา"
+        hidden
+      >×</button>
+    </div>
+
+    <div class="sidebar-content" id="sidebarContent">
+      <!-- เล่ม 1 -->
+      <div class="vol-group open" id="vol-1" data-default-open="true">
+        <button class="vol-toggle" type="button" onclick="toggleVolumeGroup('vol-1')" aria-expanded="true">
+          <span class="vol-toggle-left">
+            <span class="vol-title">ชีววิทยา ม.4 เล่ม 1</span>
+            <span class="vol-count" data-total="3">3 บท</span>
+          </span>
+          <span class="vol-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="vol-body">
+          <button class="chapter-btn locked" id="btn-ch1" type="button" disabled>
+            <span>บทที่ 1: การศึกษาชีววิทยา</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch2" type="button" disabled>
+            <span>บทที่ 2: เคมีที่เป็นพื้นฐานของสิ่งมีชีวิต</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch3" type="button" disabled>
+            <span>บทที่ 3: เซลล์และการทำงานของเซลล์</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- เล่ม 2 -->
+      <div class="vol-group" id="vol-2">
+        <button class="vol-toggle" type="button" onclick="toggleVolumeGroup('vol-2')" aria-expanded="false">
+          <span class="vol-toggle-left">
+            <span class="vol-title">ชีววิทยา ม.4 เล่ม 2</span>
+            <span class="vol-count" data-total="4">4 บท</span>
+          </span>
+          <span class="vol-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="vol-body">
+          <button class="chapter-btn locked" id="btn-ch4" type="button" disabled>
+            <span>บทที่ 4: โครโมโซมและสารพันธุกรรม</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch5" type="button" disabled>
+            <span>บทที่ 5: การถ่ายทอดลักษณะทางพันธุกรรม</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch6" type="button" disabled>
+            <span>บทที่ 6: เทคโนโลยีทางดีเอ็นเอ</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch7" type="button" disabled>
+            <span>บทที่ 7: วิวัฒนาการ</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- เล่ม 3 -->
+      <div class="vol-group" id="vol-3">
+        <button class="vol-toggle" type="button" onclick="toggleVolumeGroup('vol-3')" aria-expanded="false">
+          <span class="vol-toggle-left">
+            <span class="vol-title">ชีววิทยา ม.5 เล่ม 3</span>
+            <span class="vol-count" data-total="5">5 บท</span>
+          </span>
+          <span class="vol-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="vol-body">
+          <button class="chapter-btn locked" id="btn-ch8" type="button" disabled>
+            <span>บทที่ 8: การสืบพันธุ์ของพืชดอก</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch9" type="button" disabled>
+            <span>บทที่ 9: โครงสร้างและการเจริญเติบโตของพืชดอก</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch10" type="button" disabled>
+            <span>บทที่ 10: การลำเลียงของพืช</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch11" type="button" disabled>
+            <span>บทที่ 11: การสังเคราะห์ด้วยแสง</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch12" type="button" disabled>
+            <span>บทที่ 12: การควบคุมการเจริญเติบโตและการตอบสนองของพืช</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- เล่ม 4 -->
+      <div class="vol-group" id="vol-4">
+        <button class="vol-toggle" type="button" onclick="toggleVolumeGroup('vol-4')" aria-expanded="false">
+          <span class="vol-toggle-left">
+            <span class="vol-title">ชีววิทยา ม.5 เล่ม 4</span>
+            <span class="vol-count" data-total="5">5 บท</span>
+          </span>
+          <span class="vol-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="vol-body">
+          <button class="chapter-btn locked" id="btn-ch13" type="button" disabled>
+            <span>บทที่ 13: ระบบย่อยอาหาร</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch14" type="button" disabled>
+            <span>บทที่ 14: ระบบหายใจ</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch15" type="button" disabled>
+            <span>บทที่ 15: ระบบหมุนเวียนเลือดและระบบน้ำเหลือง</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch16" type="button" disabled>
+            <span>บทที่ 16: ระบบภูมิคุ้มกัน</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch17" type="button" disabled>
+            <span>บทที่ 17: ระบบขับถ่าย</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- เล่ม 5 -->
+      <div class="vol-group" id="vol-5">
+        <button class="vol-toggle" type="button" onclick="toggleVolumeGroup('vol-5')" aria-expanded="false">
+          <span class="vol-toggle-left">
+            <span class="vol-title">ชีววิทยา ม.6 เล่ม 5</span>
+            <span class="vol-count" data-total="5">5 บท</span>
+          </span>
+          <span class="vol-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="vol-body">
+          <button class="chapter-btn locked" id="btn-ch18" type="button" disabled>
+            <span>บทที่ 18: ระบบประสาทและอวัยวะรับความรู้สึก</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch19" type="button" disabled>
+            <span>บทที่ 19: การเคลื่อนที่ของสิ่งมีชีวิต</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch20" type="button" disabled>
+            <span>บทที่ 20: ระบบต่อมไร้ท่อ</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch21" type="button" disabled>
+            <span>บทที่ 21: ระบบสืบพันธุ์และการเจริญเติบโต</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch22" type="button" disabled>
+            <span>บทที่ 22: พฤติกรรมของสัตว์</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- เล่ม 6 -->
+      <div class="vol-group" id="vol-6">
+        <button class="vol-toggle" type="button" onclick="toggleVolumeGroup('vol-6')" aria-expanded="false">
+          <span class="vol-toggle-left">
+            <span class="vol-title">ชีววิทยา ม.6 เล่ม 6</span>
+            <span class="vol-count" data-total="3">3 บท</span>
+          </span>
+          <span class="vol-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="vol-body">
+          <button class="chapter-btn locked" id="btn-ch23" type="button" disabled>
+            <span>บทที่ 23: ความหลากหลายทางชีวภาพ</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch24" type="button" disabled>
+            <span>บทที่ 24: ระบบนิเวศและประชากร</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+          <button class="chapter-btn locked" id="btn-ch25" type="button" disabled>
+            <span>บทที่ 25: มนุษย์กับความยั่งยืนของทรัพยากรธรรมชาติและสิ่งแวดล้อม</span>
+            <span class="badge-soon">เร็วๆ นี้</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="searchEmptyMsg" class="search-empty-msg" hidden>
+        ไม่พบบทเรียนที่ตรงกับคำค้นหา
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="mainContent">
+    <!-- แสดงเฉพาะตอนยังไม่มีไฟล์ ch-X.js (ซ่อนอัตโนมัติทันทีเมื่อมีบทเรียนถูกโหลด) -->
+    <section class="hero" id="bioEmptyState">
+      <span class="hero-tag">ชีววิทยา ม.ปลาย • หลักสูตร สสวท. 6 เล่ม (25 บท)</span>
+      <h2>พร้อมรองรับบทเรียนแบบ Plug-and-Play</h2>
+      <p>โครงสร้างหลักติดตั้งเรียบร้อยแล้ว เพียงวางไฟล์ <strong>ch-1.js</strong> ถึง <strong>ch-25.js</strong> ในโฟลเดอร์นี้ ระบบจะปลดล็อกบทเรียนในเมนูด้านซ้ายและเปิดแสดงเนื้อหาโดยอัตโนมัติ</p>
+    </section>
+  </main>
+
+  <!-- Image Zoom Lightbox Modal -->
+  <div class="bio-lightbox" id="bioLightbox" onclick="closeBioLightbox(event)" aria-hidden="true">
+    <div class="bio-lightbox-inner">
+      <button type="button" class="bio-lightbox-close" onclick="closeBioLightbox()" aria-label="ปิดหน้าต่างขยายภาพ">×</button>
+      <img id="bioLightboxImg" src="" alt="" />
+      <p id="bioLightboxCap"></p>
+    </div>
+  </div>
+
+  <!-- Core App Engine -->
+  <script src="app.js"></script>
+
+  <!-- Plug-and-Play Chapters (วางไฟล์ ch-1.js ถึง ch-25.js ในโฟลเดอร์นี้ได้เลย) -->
+  <script src="ch-1.js"></script>
+  <script src="ch-2.js"></script>
+  <script src="ch-3.js"></script>
+  <script src="ch-4.js"></script>
+  <script src="ch-5.js"></script>
+  <script src="ch-6.js"></script>
+  <script src="ch-7.js"></script>
+  <script src="ch-8.js"></script>
+  <script src="ch-9.js"></script>
+  <script src="ch-10.js"></script>
+  <script src="ch-11.js"></script>
+  <script src="ch-12.js"></script>
+  <script src="ch-13.js"></script>
+  <script src="ch-14.js"></script>
+  <script src="ch-15.js"></script>
+  <script src="ch-16.js"></script>
+  <script src="ch-17.js"></script>
+  <script src="ch-18.js"></script>
+  <script src="ch-19.js"></script>
+  <script src="ch-20.js"></script>
+  <script src="ch-21.js"></script>
+  <script src="ch-22.js"></script>
+  <script src="ch-23.js"></script>
+  <script src="ch-24.js"></script>
+  <script src="ch-25.js"></script>
+</body>
+</html>
